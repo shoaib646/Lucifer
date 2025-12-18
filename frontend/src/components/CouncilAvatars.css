@@ -1,0 +1,180 @@
+.council-avatars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(to bottom, #f8fafc, #ffffff);
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 1rem;
+}
+
+.council-section,
+.chairman-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chairman-section .model-avatar {
+  position: relative;
+}
+
+.chairman-section .model-avatar::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  opacity: 0.15;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.chairman-section .model-avatar:hover::before {
+  opacity: 0.25;
+}
+
+.chairman-section .avatar-wrapper {
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+}
+
+.chairman-section .model-avatar.active .avatar-wrapper {
+  box-shadow:
+    0 0 0 3px var(--model-color, #4a90e2),
+    0 6px 16px rgba(251, 191, 36, 0.4);
+  transform: scale(1.08);
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.avatars-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.model-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.model-avatar:hover {
+  transform: translateY(-2px);
+}
+
+.model-avatar.active .avatar-wrapper {
+  box-shadow: 0 0 0 3px var(--model-color, #4a90e2);
+  transform: scale(1.05);
+}
+
+.avatar-wrapper {
+  position: relative;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+}
+
+.chairman-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #fbbf24;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+.model-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  min-height: 24px;
+}
+
+.model-name {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.model-id {
+  font-size: 0.625rem;
+  font-weight: 400;
+  color: #94a3b8;
+  font-family:
+    "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  margin-top: 1px;
+}
+
+.model-status {
+  font-size: 0.625rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+.model-status.status-thinking {
+  color: #f59e0b;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.model-status.status-completed {
+  color: #10b981;
+  font-style: normal;
+  font-weight: 600;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .council-avatars {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  .avatars-row {
+    gap: 1rem;
+  }
+
+  .model-avatar {
+    gap: 0.25rem;
+  }
+
+  .model-name {
+    font-size: 0.75rem;
+  }
+
+  .model-id {
+    font-size: 0.625rem;
+  }
+
+  .section-label {
+    font-size: 0.625rem;
+  }
+}
